@@ -1,0 +1,352 @@
+:root {
+  --color-bg: #1b1524;
+  --color-bg-alt: #241a30;
+  --color-panel: #2b2038;
+  --color-fg: #f4ead6;
+  --color-fg-dim: #cabfae;
+  --color-accent: #ff8a3d;
+  --color-accent-2: #5ee7ff;
+  --color-accent-3: #ff6fae;
+
+  --font-display: "Press Start 2P", ui-monospace, monospace;
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Space Mono", ui-monospace, monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse at 20% -10%, rgba(255, 138, 61, 0.12), transparent 55%),
+    radial-gradient(ellipse at 90% 10%, rgba(94, 231, 255, 0.1), transparent 50%);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+a {
+  color: var(--color-accent-2);
+}
+
+/* ---------- accessibility basics ---------- */
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  padding: 0.6rem 1rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent-2);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- layout shell ---------- */
+
+.hero,
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.hero,
+main {
+  background: linear-gradient(180deg, var(--color-panel) 0%, var(--color-bg-alt) 100%);
+}
+
+.hero {
+  padding-top: 3.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px dashed rgba(244, 234, 214, 0.15);
+}
+
+main {
+  padding-top: 1rem;
+}
+
+.site-footer {
+  background: none;
+  text-align: center;
+  color: var(--color-fg-dim);
+  font-size: 0.9rem;
+}
+
+/* ---------- hero ---------- */
+
+.hero__wave {
+  font-family: var(--font-heading);
+  color: var(--color-fg-dim);
+  margin: 0 0 0.75rem;
+}
+
+.hero__wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6vw, 2.75rem);
+  color: var(--color-accent);
+  text-shadow:
+    0.08em 0.08em 0 rgba(255, 111, 174, 0.35),
+    0 0 24px rgba(255, 138, 61, 0.25);
+  margin: 0 0 1.5rem;
+  line-height: 1.3;
+}
+
+.hero__bio p {
+  max-width: 42rem;
+  color: var(--color-fg);
+}
+
+.hero__bio p:first-child {
+  font-weight: 700;
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  padding: 2rem 0;
+  border-bottom: 2px dashed rgba(244, 234, 214, 0.1);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.section--small {
+  padding: 1.5rem 0;
+}
+
+.section__heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: lowercase;
+  letter-spacing: 0.03em;
+  color: var(--color-accent-2);
+  font-size: 1.4rem;
+  margin: 0 0 0.75rem;
+  display: inline-block;
+  border-bottom: 3px solid var(--color-accent-3);
+  padding-bottom: 0.15rem;
+}
+
+.section__note {
+  color: var(--color-fg-dim);
+  font-style: italic;
+  margin: 0.25rem 0 1rem;
+  max-width: 40rem;
+}
+
+/* ---------- tile grid (games / shows / books) ---------- */
+
+.tile-grid {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.85rem;
+}
+
+.tile {
+  background: var(--color-panel);
+  border: 2px solid rgba(244, 234, 214, 0.15);
+  border-radius: 0.6rem;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tile:nth-child(3n + 1) {
+  transform: rotate(-1.1deg);
+}
+
+.tile:nth-child(3n + 2) {
+  transform: rotate(0.8deg);
+}
+
+.tile:nth-child(3n) {
+  transform: rotate(-0.4deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    transition:
+      transform 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .tile:hover,
+  .tile:focus-within {
+    border-color: var(--color-accent);
+    transform: rotate(0deg) scale(1.03);
+  }
+}
+
+.tile__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-fg);
+}
+
+.tile__tag {
+  align-self: flex-start;
+  background: var(--color-accent-3);
+  color: var(--color-bg);
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+}
+
+.tile__note {
+  color: var(--color-fg-dim);
+  font-size: 0.85rem;
+}
+
+/* ---------- floating toy-box objects ---------- */
+
+#floating-objects {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--fo-size, 48px);
+  height: var(--fo-size, 48px);
+  pointer-events: auto;
+  cursor: grab;
+  will-change: transform;
+  color: var(--fo-color, var(--color-accent));
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+  touch-action: none;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.floating-object:active {
+  cursor: grabbing;
+}
+
+.floating-object svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.floating-object.is-popping svg {
+  animation: fo-pop 0.4s ease-out;
+}
+
+@keyframes fo-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.5);
+    filter: brightness(1.6);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+
+.floating-object.is-flash svg {
+  animation: fo-flash 0.4s ease-out;
+}
+
+@keyframes fo-flash {
+  0%,
+  100% {
+    filter: none;
+  }
+  50% {
+    filter: brightness(2) saturate(0);
+  }
+}
+
+/* static, non-distracting arrangement for reduced-motion visitors */
+#floating-objects.is-static {
+  position: static;
+  inset: auto;
+  overflow: visible;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+}
+
+#floating-objects.is-static .floating-object {
+  position: static;
+  cursor: default;
+  transform: none !important;
+}
+
+.fo-burst-particle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-2);
+  pointer-events: none;
+  z-index: 1;
+}
