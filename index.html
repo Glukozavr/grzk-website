@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="glukozavr's personal corner of the internet — games, shows, and books."
+    />
+    <title>glukozavr</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!--
+      Floating toy-box objects (controller / book / VHS / dice) are injected here by
+      src/floating/floatingObjects.ts. Decorative only — kept out of the a11y tree.
+    -->
+    <div id="floating-objects" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="hero__wave" aria-hidden="true">Hello there 👋</p>
+      <h1 class="hero__wordmark">glukozavr</h1>
+      <div class="hero__bio">
+        <p>
+          My name is Viktor K, I am using different names online &mdash; glukozavr since early
+          2000s, but also glukozavrius, glukozavrua and others when my original one is occupied.
+          Glukozavr is a fancy word based from gluk, or &laquo;&#1075;&#1083;&#1102;&#1082;&raquo;
+          in Ukrainian, which can mean different things &mdash; from a dream to a hallucination, or
+          a bug in software and games. Combined with a dinosaur to emphasize on the size or amount
+          and to sound a bit cooler.
+        </p>
+        <p>
+          It was in high school when I got called like that by a friend for the first time and I
+          liked it (before that I used Shrek as a nickname, so that kind of an improvement).
+        </p>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- GAMES_LIST: rendered from src/content/games.ts -->
+      <section id="games" class="section" aria-labelledby="games-heading">
+        <h2 id="games-heading" class="section__heading">playing / hyped for</h2>
+        <ul id="games-list" class="tile-grid"></ul>
+      </section>
+
+      <!-- SHOWS_LIST: rendered from src/content/shows.ts -->
+      <section id="shows" class="section" aria-labelledby="shows-heading">
+        <h2 id="shows-heading" class="section__heading">shows &amp; films</h2>
+        <p class="section__note">
+          Worldbuilding, cunning plots, sci-fi with real ideas, stories that stick the landing. Not
+          big action franchise spectacle.
+        </p>
+        <ul id="shows-list" class="tile-grid"></ul>
+      </section>
+
+      <!-- BOOKS_LIST: rendered from src/content/books.ts -->
+      <section id="books" class="section" aria-labelledby="books-heading">
+        <h2 id="books-heading" class="section__heading">books</h2>
+        <ul id="books-list" class="tile-grid"></ul>
+        <p id="books-placeholder" class="section__note">list incoming &mdash; check back soon.</p>
+      </section>
+
+      <section id="tabletop" class="section section--small" aria-labelledby="tabletop-heading">
+        <h2 id="tabletop-heading" class="section__heading">also, tabletop</h2>
+        <p class="section__note">
+          I GM Warhammer Fantasy Roleplay and Vaesen when the group can find a night that works.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>glukozavr &middot; <span aria-hidden="true">🦖</span></p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
